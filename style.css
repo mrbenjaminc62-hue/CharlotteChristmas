@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#1b1464;color:#fff;font:600 1.15rem/1.5 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+.track{width:100%;height:130px;display:block}
+.track path{fill:none;stroke:#ffd23f;stroke-width:4}
+main{max-width:30rem;margin:auto;padding:1rem 1.25rem 3rem}
+h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.1}
+h1{font-size:2.4rem}h2{font-size:2rem}
+input[type=range]{width:100%;height:3rem;accent-color:#ff3b5c}
+progress{width:100%;height:2rem;accent-color:#2ee6c5}
+button{font:inherit;font-weight:800;background:#ff3b5c;color:#fff;border:0;border-radius:3rem;padding:.9rem 2.5rem;margin-top:1.5rem;cursor:pointer;touch-action:manipulation}
+button.quiet{background:none;text-decoration:underline;padding:.5rem}
+:focus-visible{outline:3px solid #2ee6c5;outline-offset:3px}
+.ticket{position:relative;height:15rem;background:#ffd23f;color:#1b1464;border:4px dashed #ff3b5c;border-radius:1rem;overflow:hidden}
+.prize{height:100%;display:flex;flex-direction:column;justify-content:center;padding:1rem}
+.prize strong{font:400 1.9rem/1.1 "Lilita One",Impact,sans-serif;margin-bottom:.6rem}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.shot{width:100%;border-radius:1rem;margin-top:1rem;aspect-ratio:3/2;object-fit:cover}
+.shot.tall{aspect-ratio:4/3;object-position:center 55%}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.pick{padding:0;margin:0;border-radius:.7rem;border:4px solid transparent;background:none;overflow:hidden}
+.pick img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pick[aria-pressed=true]{border-color:#2ee6c5}
+.family{display:block;width:100%;border-radius:1rem;margin-top:1.5rem}
+#sound{position:fixed;top:.5rem;right:.5rem;margin:0;padding:.4rem 1rem;font-size:.9rem;z-index:2}
