@@ -6,28 +6,30 @@
 <meta name="robots" content="noindex">
 <title>A secret ride for you</title>
 <link rel="icon" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<svg class="track" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-  <path id="rail" d="M0 100C60 100 80 15 130 15S190 105 240 105 280 40 320 40s40 50 80 50"/>
-  <text font-size="26"><textPath href="#rail" id="cart">🎢</textPath></text>
-</svg>
+<body data-stage="s1">
+<div id="bg" aria-hidden="true"></div>
 <audio id="song" src="song.mp3" autoplay loop preload="auto"></audio>
 <button id="sound">Play music</button>
 <main>
   <section id="s1">
-    <img class="shot tall" src="images/riders.jpg" alt="Riders with their hands up on a blue coaster">
     <h1>Rider <span data-name></span>, are you tall enough for a secret?</h1>
     <p>Pull the safety bar all the way down.</p>
     <input id="bar" type="range" min="0" max="100" value="0" aria-label="Safety bar">
     <p id="barText" aria-live="polite">Bar is up</p>
   </section>
   <section id="s2" hidden>
+    <svg class="coaster" viewBox="0 0 400 250" aria-hidden="true">
+      <g id="supports"></g>
+      <path id="rail" d="M-20 215H55C105 215 125 45 190 45S240 210 295 210S345 125 375 130S405 185 430 195"/>
+      <path class="ties" d="M-20 215H55C105 215 125 45 190 45S240 210 295 210S345 125 375 130S405 185 430 195"/>
+      <path class="ground" d="M0 240H400"/>
+      <g id="train"></g>
+    </svg>
     <h2>Locked in! Now climb the big hill.</h2>
     <p>Tap fast. If you stop, you slide back.</p>
-    <img class="shot" src="images/hill.jpg" alt="A very tall coaster hill">
     <progress id="hill" max="100" value="0"></progress>
     <button id="climb">Climb!</button>
   </section>
@@ -37,7 +39,7 @@
       <div class="prize" aria-live="polite">
         <strong>You’re going to Energylandia!</strong>
         <span>Monday 31 May 2027</span>
-        <span>We’re buying your tickets.</span>
+        <span>Your ticket is our treat.</span>
       </div>
       <canvas id="foil" aria-hidden="true"></canvas>
     </div>
@@ -45,7 +47,7 @@
     <div id="after" hidden>
       <p id="msg"></p>
       <img class="family" src="images/family.jpg" alt="Cartoon of the family with their dog and a barbecue, inviting you along">
-      <p>Love from <span id="from"></span></p>
+      <p class="signoff">Love from <span id="from"></span></p>
       <p id="count"></p>
       <h2>Which would you ride first?</h2>
       <div class="picks"><button class="pick" aria-pressed="false"><img src="images/wooden.jpg" alt="Wooden coaster with a red track"></button><button class="pick" aria-pressed="false"><img src="images/pink.jpg" alt="Pink coaster with green cars"></button><button class="pick" aria-pressed="false"><img src="images/train.jpg" alt="Coaster with a little steam train"></button></div>

@@ -5,9 +5,32 @@ $("msg").textContent = CONFIG.message;
 const days = Math.ceil((new Date(CONFIG.visit) - new Date()) / 864e5);
 $("count").textContent = days > 1 ? days + " sleeps to go!" : days === 1 ? "1 sleep to go!" : days === 0 ? "It’s today!" : "What a ride that was!";
 
-const ride = p => $("cart").setAttribute("startOffset", p + "%");
+const rail = $("rail"), len = rail.getTotalLength();
+const at = d => rail.getPointAtLength(d);
+let crest = 0, posts = "";
+for (let d = 0; d < len; d += 2) if (!crest || at(d).y < at(crest).y) crest = d;
+for (let d = 25; d < len; d += 26) { const p = at(d); posts += `M${p.x} ${p.y}V240M${p.x} ${p.y}L${p.x + 18} 240`; }
+$("supports").innerHTML = `<path d="${posts}"/>`;
+$("train").innerHTML = ["#ffc247", "#ffc247", "#ff3d57"].map(col => `<g>
+  <circle cx="-5" cy="-27" r="5" fill="#ffd9b8"/><circle cx="7" cy="-27" r="5" fill="#ffd9b8"/>
+  <path d="M-5 -20L-13 -35M7 -20L15 -35" stroke="#ffd9b8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M-13 -23H11Q17 -15 13 -7H-13Z" fill="${col}" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="-7" cy="-5" r="4" fill="#fff"/><circle cx="7" cy="-5" r="4" fill="#fff"/></g>`).join("");
+const cars = [...$("train").children];
+const ride = p => {
+  const front = p <= 28 ? 140 + (crest - 140) * p / 28 : crest + (len - crest) * (p - 28) / 62;
+  cars.forEach((car, i) => {
+    const d = Math.min(len, front - (2 - i) * 29);
+    const a = at(d - 2), b = at(d + 2), m = at(d);
+    car.setAttribute("transform", `translate(${m.x} ${m.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
+  });
+};
 ride(0);
-const show = id => ["s1", "s2", "s3"].forEach(s => $(s).hidden = s !== id);
+const show = id => {
+  ["s1", "s2", "s3"].forEach(s => $(s).hidden = s !== id);
+  document.body.dataset.stage = id;
+  scrollTo(0, 0);
+};
 
 $("bar").oninput = e => {
   const v = +e.target.value;
@@ -39,7 +62,9 @@ const c = $("foil"), g = c.getContext("2d");
 let revealed = false, down = false, last;
 function paint() {
   c.width = c.clientWidth; c.height = c.clientHeight;
-  g.fillStyle = "#b9bfd6"; g.fillRect(0, 0, c.width, c.height);
+  const foil = g.createLinearGradient(0, 0, c.width, c.height);
+  ["#8d93b8", "#e8eaf6", "#9aa0c4", "#d5d8ec"].forEach((col, i) => foil.addColorStop(i / 3, col));
+  g.fillStyle = foil; g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = "#1b1464"; g.font = "800 22px Nunito, sans-serif"; g.textAlign = "center";
   g.fillText("Scratch here!", c.width / 2, c.height / 2);
   g.globalCompositeOperation = "destination-out";
